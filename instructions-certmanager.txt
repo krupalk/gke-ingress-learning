@@ -1,0 +1,8 @@
+openssl genrsa -out nginx-ingress.key 2048
+openssl req -new -key nginx-ingress.key -out nginx-ingress.csr -subj "/CN=*.nginx.com"
+openssl x509 -req -days 7300 -in nginx-ingress.csr -signkey nginx-ingress.key -out nginx-ingress.crt
+
+
+gcloud compute ssl-certificates create nginx-cert \
+    --certificate=nginx-ingress.crt \
+    --private-key=nginx-ingress.key
